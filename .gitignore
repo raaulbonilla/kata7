@@ -1,39 +1,62 @@
+# Java y Maven: compilación y paquetes generados
 target/
-!.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
-.kotlin
+out/
+build/
+dist/
+bin/
+*.class
+*.jar
+*.war
 
-### IntelliJ IDEA ###
+# Binarios, archivos de clase, registros y temporales
+*.zip
+*.exe
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+*.pid
+
+# IntelliJ IDEA y configuraciones locales de desarrollo
 .idea/modules.xml
 .idea/jarRepositories.xml
 .idea/compiler.xml
 .idea/libraries/
-*.iws
 *.iml
+*.iws
 *.ipr
-
-### Eclipse ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-
-### VS Code ###
+.run/
 .vscode/
+.classpath
+.project
+.settings/
 
-### Mac OS ###
+# Credenciales y configuración dependiente de la máquina
+.env
+.env.*
+!.env.example
+.envrc
+local.properties
+*.local
+secrets/
+id_rsa
+id_ed25519
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Archivos del sistema operativo
 .DS_Store
+Thumbs.db
+
+# Cachés de Kotlin y Gradle
+.kotlin/
+.gradle/
