@@ -1,4 +1,4 @@
-package kata5;
+package kata7;
 
 public class Main {
 
