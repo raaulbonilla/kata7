@@ -1,0 +1,35 @@
+name: Build de kata 7
+
+on:
+  push:
+    branches:
+      - main
+      - 'intento-*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: descargar el repo
+        uses: actions/checkout@v7
+
+      - name: preparar java27
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '27'
+          cache: maven
+
+      - name: compilar y empaquetar
+        run: mvn --batch-mode --no-transfer-progress verify
+
+      - name: guardar el JAR
+        uses: actions/upload-artifact@v7
+        with:
+          name: kata7-distribution
+          path: target/kata7-1.0-SNAPSHOT.jar
+          if-no-files-found: error
+          retention-days: 14
