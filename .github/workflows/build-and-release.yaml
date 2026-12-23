@@ -1,0 +1,26 @@
+name: Build de kata 7
+
+on:
+  push:
+    branches:
+      - main
+      - 'intento-*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: descargar el repo
+        uses: actions/checkout@v7
+
+      - name: preparar java27
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '27'
+
+      - name: compilar y empaquetar
+        run: mvn --batch-mode --no-transfer-progress verify
